@@ -1,0 +1,108 @@
+{
+  "project": "Document Image Understanding",
+  "verification_date": "2026-12-04",
+  "evidence_origin": "Manually consolidated observed terminal results from multiple regression verification runs.",
+  "modern_qa_regression": {
+    "suites_passed": 11,
+    "suites_total": 11,
+    "checks_passed": 200,
+    "checks_total": 200,
+    "experiments": [
+      {
+        "experiment": "98",
+        "passed": 13,
+        "total": 13
+      },
+      {
+        "experiment": "99",
+        "passed": 6,
+        "total": 6
+      },
+      {
+        "experiment": "100",
+        "passed": 13,
+        "total": 13
+      },
+      {
+        "experiment": "101",
+        "passed": 12,
+        "total": 12
+      },
+      {
+        "experiment": "102",
+        "passed": 8,
+        "total": 8
+      },
+      {
+        "experiment": "103",
+        "passed": 22,
+        "total": 22
+      },
+      {
+        "experiment": "104",
+        "passed": 26,
+        "total": 26
+      },
+      {
+        "experiment": "105",
+        "passed": 14,
+        "total": 14
+      },
+      {
+        "experiment": "106",
+        "passed": 20,
+        "total": 20
+      },
+      {
+        "experiment": "107",
+        "passed": 42,
+        "total": 42
+      },
+      {
+        "experiment": "108",
+        "passed": 24,
+        "total": 24
+      }
+    ]
+  },
+  "earlier_regression": {
+    "suites_passed": 14,
+    "suites_total": 14,
+    "experiment_numbers": [
+      60,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74
+    ],
+    "criterion": "Successful exit codes across verification runs",
+    "note": "Experiment 66 required a test fixture compatibility update. Experiment 67 is a document layout analysis diagnostic."
+  },
+  "experiment_66_revision_2": {
+    "internal_suites_passed": 6,
+    "internal_suites_total": 6,
+    "boundary_checks_passed": 15,
+    "boundary_checks_total": 15,
+    "original_answer_checks": 11,
+    "new_architecture_checks": 4,
+    "simulated_planning_requests": 3,
+    "simulated_answer_requests": 1,
+    "protected_source_fingerprints_unchanged": true
+  },
+  "limitations": [
+    "Regression groups overlap and must not be added together.",
+    "Mock provider responses do not measure live LLM accuracy.",
+    "Some earlier suites use existing local OCR fixtures.",
+    "This is a consolidated summary, not a raw execution log.",
+    "Private document content and execution logs are omitted."
+  ]
+}

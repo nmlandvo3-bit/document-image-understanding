@@ -1,0 +1,181 @@
+{
+  "project": "Document Image Understanding",
+  "evidence_type": "Historical development evaluation",
+  "limitations": [
+    "Selected columns, not complete original records.",
+    "Development frames may overlap across experiments.",
+    "OCR confidence and character counts are not accuracy.",
+    "No experiments were rerun during export."
+  ],
+  "records": [
+    {
+      "source": "results/experiment_7_batch_compare_detectors/experiment_7_summary.csv",
+      "exported_file": "experiment_07_detector_comparison.csv",
+      "source_sha256": "0861ad568b4a9344653908e1c5905413033015f2c82e41c146c105c56beee6a7",
+      "exported_sha256": "34f733a0114eacccd3e22e25adb7cc82c6e8becb97ae6270024cb3dca39276a2",
+      "rows": 30,
+      "exported_columns": [
+        "row",
+        "baseline_iou",
+        "enhanced_iou",
+        "iou_delta",
+        "baseline_corner_error",
+        "enhanced_corner_error"
+      ],
+      "transformation": "Selected column projection with sequential row index. Retained values unchanged. Other columns omitted."
+    },
+    {
+      "source": "results/experiment_8_hybrid_detector/experiment_8_summary.csv",
+      "exported_file": "experiment_08_hybrid_detector.csv",
+      "source_sha256": "946945ae08662c31cd6d1edefa7de097264e73a9b21077ee0f8e34634187a7c0",
+      "exported_sha256": "cc15c15220d56bdfc00523cd3631ac4ec62919c8958b068a619d511f2b52a8af",
+      "rows": 30,
+      "exported_columns": [
+        "row",
+        "route",
+        "enhanced_iou",
+        "hybrid_iou",
+        "iou_delta",
+        "enhanced_corner_error",
+        "hybrid_corner_error"
+      ],
+      "transformation": "Selected column projection with sequential row index. Retained values unchanged. Other columns omitted."
+    },
+    {
+      "source": "results/experiment_10_batch_illumination_stress_test/experiment_10_summary.csv",
+      "exported_file": "experiment_10_illumination.csv",
+      "source_sha256": "a2d98ce417e8158d5a5b8cab5d6ee4d869effd05239b122bfbd4693cea7bdd76",
+      "exported_sha256": "5d820166d3471fe5e28e4395fc4bd3a7df44847c91d81ad931d98ef6fba20e27",
+      "rows": 30,
+      "exported_columns": [
+        "row",
+        "baseline_background_std",
+        "morph_background_std",
+        "background_std_delta",
+        "baseline_foreground_ratio",
+        "morph_foreground_ratio",
+        "baseline_noise_ratio",
+        "morph_noise_ratio",
+        "noise_ratio_delta",
+        "binary_difference_ratio"
+      ],
+      "transformation": "Selected column projection with sequential row index. Retained values unchanged. Other columns omitted."
+    },
+    {
+      "source": "results/experiment_21_adaptive_ocr_routing/classroom/routing_summary.csv",
+      "exported_file": "experiment_21_classroom.csv",
+      "source_sha256": "5b1dc6e516e69b87df2c98417fb165f0f0b72431a186ddca360365e242eacd3c",
+      "exported_sha256": "e11fef284085e8f4cfe8a51a9cc84eec1c128688d1e9f7be2ec9d174180b88ec",
+      "rows": 1,
+      "exported_columns": [
+        "row",
+        "detector_route",
+        "ocr_route",
+        "recovery_attempted",
+        "direct_quality",
+        "direct_regions",
+        "direct_words",
+        "direct_characters",
+        "direct_confidence",
+        "recovery_quality",
+        "recovery_regions",
+        "recovery_words",
+        "recovery_characters",
+        "recovery_confidence",
+        "final_quality",
+        "final_regions",
+        "final_words",
+        "final_characters",
+        "final_confidence"
+      ],
+      "transformation": "Selected column projection with sequential row index. Retained values unchanged. Other columns omitted."
+    },
+    {
+      "source": "results/experiment_21_adaptive_ocr_routing/datasheet/routing_summary.csv",
+      "exported_file": "experiment_21_datasheet.csv",
+      "source_sha256": "98d3d8d123f7caa59bb34f2493fb56a11ef0eb1d877d92d0afe8ae1c9a9dc5b6",
+      "exported_sha256": "283dbe58cfeadde2811f826825246fa2d17562ff4f318096a61378ad02b81b5b",
+      "rows": 1,
+      "exported_columns": [
+        "row",
+        "detector_route",
+        "ocr_route",
+        "recovery_attempted",
+        "direct_quality",
+        "direct_regions",
+        "direct_words",
+        "direct_characters",
+        "direct_confidence",
+        "recovery_quality",
+        "recovery_regions",
+        "recovery_words",
+        "recovery_characters",
+        "recovery_confidence",
+        "final_quality",
+        "final_regions",
+        "final_words",
+        "final_characters",
+        "final_confidence"
+      ],
+      "transformation": "Selected column projection with sequential row index. Retained values unchanged. Other columns omitted."
+    },
+    {
+      "source": "results/experiment_21_adaptive_ocr_routing/letter001/routing_summary.csv",
+      "exported_file": "experiment_21_letter001.csv",
+      "source_sha256": "1fd74a228d1c9762bee9fc38a58ddf6d4d977af70b8f5157b53f7f17fc473e0e",
+      "exported_sha256": "50bacfc101d40aa1508bc6d7913d5c7c0d20d0dc98cccb0a895267abd44b18fa",
+      "rows": 1,
+      "exported_columns": [
+        "row",
+        "detector_route",
+        "ocr_route",
+        "recovery_attempted",
+        "direct_quality",
+        "direct_regions",
+        "direct_words",
+        "direct_characters",
+        "direct_confidence",
+        "recovery_quality",
+        "recovery_regions",
+        "recovery_words",
+        "recovery_characters",
+        "recovery_confidence",
+        "final_quality",
+        "final_regions",
+        "final_words",
+        "final_characters",
+        "final_confidence"
+      ],
+      "transformation": "Selected column projection with sequential row index. Retained values unchanged. Other columns omitted."
+    },
+    {
+      "source": "results/experiment_21_adaptive_ocr_routing/magazine001/routing_summary.csv",
+      "exported_file": "experiment_21_magazine001.csv",
+      "source_sha256": "a1bb3a702743f3ee72d84ea9128b8e078898ac91a55ec88a22717c6b8aedc052",
+      "exported_sha256": "8ff6f99e18d366b61b2a393cc9aedf932fbfa6dd2fd9d0377e7a5672975d5483",
+      "rows": 1,
+      "exported_columns": [
+        "row",
+        "detector_route",
+        "ocr_route",
+        "recovery_attempted",
+        "direct_quality",
+        "direct_regions",
+        "direct_words",
+        "direct_characters",
+        "direct_confidence",
+        "recovery_quality",
+        "recovery_regions",
+        "recovery_words",
+        "recovery_characters",
+        "recovery_confidence",
+        "final_quality",
+        "final_regions",
+        "final_words",
+        "final_characters",
+        "final_confidence"
+      ],
+      "transformation": "Selected column projection with sequential row index. Retained values unchanged. Other columns omitted."
+    }
+  ]
+}

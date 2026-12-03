@@ -1,10 +1,50 @@
 # Document Image Understanding and Enhancement System
 
-A Python desktop prototype that enhances document images, extracts text with PaddleOCR, reconstructs document structure, and answers questions using saved OCR evidence. It supports optional cloud analysis through Groq and local analysis through Ollama (`llama3.1:8b`).
+![Python](https://img.shields.io/badge/Python-3.11-3776AB)
+![OpenCV](https://img.shields.io/badge/OpenCV-Computer_Vision-5C3EE8)
+![PaddleOCR](https://img.shields.io/badge/PaddleOCR-OCR-0062B0)
+![Ollama](https://img.shields.io/badge/Ollama-Local_LLM-222222)
+![Groq](https://img.shields.io/badge/Groq-Cloud_LLM-F55036)
+![Tests](https://img.shields.io/badge/Offline_QA-200%2F200-15803D)
 
-Developed as an undergraduate project at National Dong Hwa University (NDHU). **Current state: a working research prototype, with receipt demonstrations and evidence-validation tests.** OCR interpretations and model answers can still be incorrect or incomplete.
+**Computer Vision | Intelligent Document Processing | Evidence-Grounded AI**
 
-This repository contains a desktop application, not a hosted web service. Run it locally to process documents and use the Q&A interface.
+Individual undergraduate project by **Mlandvo Welcome Nkambule**, Department of Computer Science and Information Engineering, National Dong Hwa University (NDHU), Taiwan.
+
+## Project overview
+
+A Python desktop research prototype that enhances document images, extracts OCR evidence, reconstructs tables, forms and receipts, and answers questions about selected documents or collections of saved scans. It combines OpenCV, pretrained PaddleOCR, deterministic evidence validation, local Ollama and optional cloud Groq analysis.
+
+| Project highlight | Recorded result |
+| --- | ---: |
+| Enhanced detector mean IoU | **97.26%** |
+| Mean corner error reduction | **49.17%** |
+| Mean background variation reduction | **73.69%** |
+| Modern offline Q&A checks | **200/200** |
+| Earlier suites executed successfully | **14/14** |
+| Updated service boundary checks | **15/15** |
+
+Detection and illumination results come from development evaluations on 30 frames. Test counts are software verification results, not OCR or LLM accuracy.
+
+![OCR region visualization](docs/images/gui/ocr_region_detection.png)
+
+### Navigation
+
+- [Features](#features)
+- [System architecture](#system-architecture)
+- [Application demonstrations](#application-demonstrations)
+- [Quantitative evaluation](#quantitative-evaluation)
+- [How answers are produced](#how-answers-are-produced)
+- [Receipt examples](#receipt-examples)
+- [Observed live results](#observed-live-results)
+- [Setup and launch](#setup-and-launch)
+- [Verification](#verification)
+- [Development milestones](#development-milestones)
+- [Individual contributions](#individual-contributions)
+- [Dataset provenance](#dataset-provenance)
+- [Known limitations](#current-limitations-and-next-work)
+
+**Status:** Working desktop research prototype. OCR and model answers may still be incorrect or incomplete.
 
 ## Features
 
@@ -22,6 +62,75 @@ This repository contains a desktop application, not a hosted web service. Run it
 | Corpus Q&A | Queries a collection of saved scans using offline rules or optional model analysis. |
 | Evidence validation | Checks model quotes and document/OCR IDs against supplied evidence. |
 | Local comparisons | Lists candidate receipt totals and selects minimum/maximum printed item-row prices, with citations and explicit currency ambiguity. |
+
+## System architecture
+
+```mermaid
+flowchart TD
+    A["Document images"] --> B["OpenCV processing and enhancement"]
+    B --> C["Direct PaddleOCR"]
+    C --> D{"OCR quality assessment"}
+    D -->|Recovery needed| E["Adaptive OCR recovery"]
+    D -->|Accept direct result| F["Selected OCR result"]
+    E --> F
+    F --> G["Saved unified OCR JSON"]
+    G --> H["Layout and structure reconstruction"]
+    H --> I["Document and corpus retrieval"]
+    Q["User question"] --> I
+    I --> J["Offline local rules"]
+    I --> K["Ollama local analysis"]
+    I --> L["Groq cloud analysis"]
+    K --> M["Model evidence validation"]
+    L --> M
+    J --> N["Answer selection and ambiguity handling"]
+    M --> N
+    N --> O["Answer and evidence in Tkinter GUI"]
+```
+
+This is a high-level logical architecture. Actual retrieval, question planning and validation depend on the selected route. The original saved OCR evidence is retained.
+
+## Application demonstrations
+
+### Single-document processing
+
+| Perspective view | Binary clean scan |
+| --- | --- |
+| ![Perspective](docs/images/gui/single_document_processing.png) | ![Clean scan](docs/images/gui/clean_scan.png) |
+
+| Fresh Mart demonstration | Observed value |
+| --- | ---: |
+| Device | CPU |
+| Processing time | 6.47 s |
+| OCR regions | 32 |
+| Recognized words | 66 |
+| Recognized characters | 271 |
+| Mean OCR confidence | 0.98237 |
+| OCR quality | STRONG |
+| Detector route | legacy_fallback |
+| OCR route | direct |
+| Recovery attempted | No |
+
+Mean OCR confidence is not measured recognition accuracy. The binary scan retains some crease artifacts.
+
+Additional views: [Recognized text](docs/images/gui/recognized_text.png), [Processing summary](docs/images/gui/processing_summary.png), [OCR regions](docs/images/gui/ocr_region_detection.png).
+
+### Selected-document Q&A
+
+![Selected document Q&A](docs/images/gui/selected_document_qa.png)
+
+Groq with openai/gpt-oss-20b returned the Fresh Mart total of **$20.09** in 0.79 s. The interface reported grounded evidence validation.
+
+### Corpus Q&A
+
+![Corpus Q&A](docs/images/gui/corpus_receipt_analysis.png)
+
+Ollama with llama3.1:8b returned three local receipt totals in 12.28 s. Eight of eight documents were processed; seven of eight model outcomes passed. The local receipt-listing path supplied the final answer.
+
+These are individual demonstration timings for different tasks, not a provider speed benchmark.
+
+### Batch processing
+
+The application supports multiple-image processing and individual outcomes. No dedicated batch screenshot is included.
 
 ## What “corpus” means
 
@@ -41,6 +150,56 @@ For example, a corpus containing the campus-store, supermarket and clothing rece
 Large Ollama requests may be split into document-level evidence extraction. General questions can require a final synthesis step; supported local receipt lists and comparisons do not require that second model response.
 
 **Exact quotes establish provenance, not factual correctness, relevance or complete understanding.** Pairing receipt rows using geometry is also a candidate interpretation. The original OCR evidence is not rewritten to fit an answer.
+
+## Quantitative evaluation
+
+### Boundary detection
+
+![Detector IoU](docs/images/evaluation/document_detection_iou.png)
+
+| Detector | Mean IoU | Mean corner error |
+| --- | ---: | ---: |
+| Baseline | 95.63% | 11.03 px |
+| Enhanced | 97.26% | 5.61 px |
+| Hybrid | 97.26% | 5.61 px |
+
+Experiment 7 evaluated 30 development frames. Frame 6 improved from 20.82% to 96.64% IoU. Only two frames improved in IoU; the mean improvement was driven mainly by the severe baseline failure recovery, while median IoU decreased slightly. Experiment 8 selected the enhanced route on all 30 frames.
+
+![Corner localization](docs/images/evaluation/corner_localization_error.png)
+
+Mean corner error decreased by 49.17%.
+
+### Illumination correction
+
+![Illumination correction](docs/images/evaluation/illumination_correction.png)
+
+Mean background standard deviation decreased from 10.447 to 2.748 (73.69% reduction), with improvements on all 30 evaluated frames. Mean measured noise ratio decreased by 38.07%. These are image-quality indicators, not OCR accuracy.
+
+### Adaptive OCR routing
+
+![Adaptive OCR](docs/images/evaluation/adaptive_ocr_routing.png)
+
+| Example | Direct characters | Final characters | Quality |
+| --- | ---: | ---: | --- |
+| Classroom | 219 | 219 | STRONG |
+| Datasheet | 0 | 0 | INSUFFICIENT |
+| Letter | 981 | 981 | STRONG |
+| Magazine | 13 | 18 | LIMITED |
+
+The magazine showed partial recovery; the datasheet remained unreadable. Character counts are not accuracy.
+
+### Evaluation evidence
+
+- [Detector comparison](docs/evidence/experiment_07_detector_comparison.csv)
+- [Hybrid detector](docs/evidence/experiment_08_hybrid_detector.csv)
+- [Illumination](docs/evidence/experiment_10_illumination.csv)
+- [Classroom](docs/evidence/experiment_21_classroom.csv)
+- [Datasheet](docs/evidence/experiment_21_datasheet.csv)
+- [Letter](docs/evidence/experiment_21_letter001.csv)
+- [Magazine](docs/evidence/experiment_21_magazine001.csv)
+- [Evidence manifest](docs/evidence/EVIDENCE_MANIFEST.json)
+
+The 94 exported rows contain selected measurements, not 94 independent documents. Frames may overlap across experiments.
 
 ## Receipt examples
 
@@ -128,7 +287,7 @@ This is expected behavior, not a processing failure. A `$` symbol alone does not
 
 ## Questions to try
 
-Process the relevant sample images first, then select their saved output folder in **Corpus Q&A**. These are expected results from the supplied receipt content; only the two demonstrations above are documented here as successful live outputs.
+Process the relevant sample images first, then select their saved output folder in **Corpus Q&A**. These are expected results from the supplied receipt content. Documented live demonstrations are presented separately above.
 
 | Question | Expected result |
 | --- | --- |
@@ -153,7 +312,7 @@ git switch feature/automatic-document-structure
 py -3.11 -m venv .venv-paddleocr
 .\.venv-paddleocr\Scripts\Activate.ps1
 python -m pip install --upgrade pip
-python -m pip install paddlepaddle==3.3.1 paddleocr==3.7.0 opencv-contrib-python==4.10.0.84 numpy==2.3.5 Pillow==12.3.0
+python -m pip install paddlepaddle==3.3.1 paddleocr==3.7.0 opencv-contrib-python==4.10.0.84 numpy==2.3.5 Pillow==12.3.0 groq==1.7.0
 python .\app.py
 ```
 
@@ -187,6 +346,17 @@ python .\app.py
 ```
 
 An explicit budget is respected. Larger budgets can require more memory and take longer. Model downloads require internet access; local Q&A inference uses the loopback endpoint.
+
+### Configurable Ollama models
+
+```powershell
+ollama list
+$env:DOCUMENT_QA_OLLAMA_MODEL = "llama3.1:8b"
+$env:DOCUMENT_QA_OLLAMA_TIMEOUT_SEC = "300"
+python .\app.py
+```
+
+Use a model identifier already installed locally. See [Ollama model selection](OLLAMA_MODEL_SELECTION.md) for additional settings. The Groq package is imported by service modules; cloud-dependent execution requires a valid API key.
 
 ### Optional Groq cloud analysis
 
@@ -233,7 +403,31 @@ Some filenames retain `groq` from the original integration even though their cur
 
 ## Verification
 
-The revision-107 Q&A regression experiments **98–107 passed 176 offline checks** during development. They use mock provider responses and make no OCR, Groq, Ollama or network requests. This count does not certify general model accuracy or the full image-processing pipeline.
+The modern Q&A experiments 98-108 were reproduced on December 4, 2026.
+
+| Experiment | Checks passed |
+| --- | ---: |
+| 98 - Corpus analysis | 13/13 |
+| 99 - Selected-document analysis | 6/6 |
+| 100 - Ollama analysis | 13/13 |
+| 101 - Corpus batching | 12/12 |
+| 102 - Receipt totals | 8/8 |
+| 103 - General local questions | 22/22 |
+| 104 - Item comparisons | 26/26 |
+| 105 - Named receipt scope | 14/14 |
+| 106 - Total listing | 20/20 |
+| 107 - Question phrasings | 42/42 |
+| 108 - Model selection | 24/24 |
+| **Total** | **200/200** |
+
+All 14 required earlier suites also completed successfully across verification runs. Updated Experiment 66 passed 6/6 internal suites and 15/15 service boundary checks (11 original answer-behavior checks and four new architecture checks). Five protected production files retained identical SHA-256 fingerprints during its final verification.
+
+The updated test distinguishes question planning from final answer generation. The current service can make a planning request before ambiguity or insufficient evidence is detected. The tests verify suppression of unnecessary final answer requests, not every planning request.
+
+The modern tests use mock providers. These overlapping regression groups must not be added together and do not measure live model accuracy.
+
+[Consolidated verification summary](docs/evidence/regression_verification_summary.json).
+
 
 Run them independently from the repository root:
 
@@ -248,6 +442,7 @@ python -m experiments.experiment_104_receipt_item_comparison
 python -m experiments.experiment_105_named_receipt_scope
 python -m experiments.experiment_106_receipt_total_listing
 python -m experiments.experiment_107_screenshot_questions
+python -m experiments.experiment_108_ollama_model_selection
 git diff --check
 ```
 
@@ -256,6 +451,49 @@ Checks cover invalid quotes/IDs, wrong-document citations, context budgets, name
 The campus, supermarket and payment-form fixtures come from supplied OCR. Trend Lounge tables used in the comparison regressions are synthetic fixtures; they are not the actual Trend OCR export. The live total-list screenshot separately confirms the actual Trend total and its citations.
 
 The evidence panel displays **`Q&A revision: receipt_qa_107`** when this analysis revision is loaded.
+
+### Earlier regression suites
+
+```powershell
+python -m experiments.experiment_75_full_branch_regression
+```
+
+Some older experiments require local OCR fixtures absent from a fresh clone. Experiment 67 is a diagnostic layout analysis, not an accuracy test. Historical logs can contain private document content; do not publish them.
+
+## Development milestones
+
+| Version | Milestone |
+| --- | --- |
+| v1.0.0 | Initial OCR system |
+| v1.1.0 | Layout-aware retrieval |
+| v1.2.0 | Typed validation and confidence |
+| v1.3.0 | Automatic structure |
+| v1.4.0 | Structured GUI Q&A |
+| v1.5.0 | Local corpus Q&A |
+| v1.5.1 | Receipt lookup improvements |
+| Later development | Groq and configurable Ollama |
+| December 2026 | Regression reproduction and evaluation documentation |
+
+Version labels in the GUI may differ from repository milestones.
+
+## Individual contributions
+
+**Mlandvo Welcome Nkambule - individual undergraduate project, NDHU CSIE.**
+
+- Designed and implemented the document image processing pipeline and desktop GUI.
+- Developed boundary detection, illumination correction and adaptive OCR routing.
+- Integrated pretrained PaddleOCR and optional local and cloud LLM providers.
+- Implemented layout, table, form and receipt reconstruction.
+- Developed evidence retrieval, answer validation, heuristic confidence metadata and ambiguity handling.
+- Conducted comparative experiments, regression testing and technical documentation.
+
+Third-party libraries and pretrained models retain their respective authorship. The underlying OCR and LLM models were integrated, not trained from scratch as part of this project.
+
+## Dataset provenance
+
+The developer reports creating the original demonstration dataset. Historical SmartDoc benchmark material is distinct from author-created examples and retains its upstream terms.
+
+Private NHI documents, raw personal OCR exports and unredacted execution logs are excluded from intended public documentation. The numerical evidence exports contain selected evaluation measurements, rather than full raw document records.
 
 ## Current limitations and next work
 
@@ -268,6 +506,10 @@ The evidence panel displays **`Q&A revision: receipt_qa_107`** when this analysi
 - Testing has focused on a small demonstration set and the recorded Windows environment. Wider document/language coverage, clean-install testing and a larger live-model evaluation set are next steps.
 
 Planned improvements include clearer result presentation, additional real OCR regression fixtures, improved general question interpretation, broader document testing and simpler installation.
+
+## Third-party attribution
+
+See [Third-Party Notices](THIRD_PARTY_NOTICES.md) for dependency attribution and model and dataset considerations.
 
 ## Project status and license
 

@@ -35,3 +35,7 @@ external/
 *.log
 Thumbs.db
 .DS_Store
+
+# Local credentials and environment configuration
+.env
+.env.*

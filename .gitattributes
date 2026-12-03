@@ -1,0 +1,3 @@
+# Preserve exported evidence fingerprints
+docs/evidence/*.csv -text
+docs/evidence/*.json -text

@@ -1,0 +1,2 @@
+row,detector_route,ocr_route,recovery_attempted,direct_quality,direct_regions,direct_words,direct_characters,direct_confidence,recovery_quality,recovery_regions,recovery_words,recovery_characters,recovery_confidence,final_quality,final_regions,final_words,final_characters,final_confidence
+1,legacy_fallback,direct,False,STRONG,22,40,219,0.990517,,,,,,STRONG,22,40,219,0.990517
